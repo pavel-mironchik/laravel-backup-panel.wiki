@@ -41,7 +41,7 @@ The `$user` variable here is currently logged in user, which is the same as `\Au
 
 Here is how I do this personally in my side project: https://github.com/pavel-mironchik/kase-news/blob/master/app/Providers/LaravelBackupPanelServiceProvider.php. I set an administrator's email in the `ADMIN_EMAIL` variable in `.env` file and add a related config option to get it anywhere in an application.
 
-## <a name="access" href="#styles"></a>I want to change styles and use it with my existing admin panel. Is there a way to publish views?
+## <a name="styles" href="#styles"></a>I want to change styles and use it with my existing admin panel. Is there a way to publish views?
 Unfortunately, not. At least for now.
 
 The backup panel that you see in a browser is actually a VueJS single page application, compiled assets. So you just get compiled, minified `app.js` and `app.css` files. And I don't see a suitable way to allow users to customize them.
@@ -52,7 +52,7 @@ The same approach is used in the Laravel Horizon package and I didn't see anyone
 
 Still, I open to suggestions. If you have an idea of how it could be done - please let me now.
 
-## <a name="access" href="#layout"></a>Is there an option to customize view? So it can be fitted in existing application layout with navigation and other stuff.
+## <a name="layout" href="#layout"></a>Is there an option to customize view? So it can be fitted in existing application layout with navigation and other stuff.
 Place an iframe inside your layout, e.g. in a `/backupManager` route:
 ```html
 <iframe src="/backup" frameborder="0"></iframe>
