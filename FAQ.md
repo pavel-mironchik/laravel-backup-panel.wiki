@@ -3,6 +3,7 @@
 1. [I still don't understand how to allow access to only a specific user](#access)
 1. [I want to change styles and use it with my existing admin panel. Is there a way to publish views?](#styles)
 1. [Is there an option to customize view? So it can be fitted in existing application layout with navigation and other stuff.](#layout)
+1. [When I click the "Create Backup" button it creates a backup but I don't see it in the backups table. Is this a bug?](#backup)
 
 ## <a name="laravel5" href="#laravel5"></a>Will support for Laravel 5.5-5.7 be provided?
 Unfortunately, not. Laravel Backup Panel uses the spatie/laravel-backup v6 which [requires](https://docs.spatie.be/laravel-backup/v6/requirements/) PHP 7.2, with the ZIP module and **Laravel 5.8 or higher**. 
@@ -58,3 +59,14 @@ Place an iframe inside your layout, e.g. in a `/backupManager` route:
 <iframe src="/backup" frameborder="0"></iframe>
 ```
 Then you'll have your layout with navigation working and Laravel Backup Panel will work "on its own" in an iframe.
+
+## <a name="backup" href="#backup"></a>When I click the "Create Backup" button it creates a backup but I don't see it in the backups table. Is this a bug?
+You have to wait a bit for a backup being created, and then click the "Refresh" button in the backups table's top right corner, manually updating its content.
+
+The reason why it works so is that the backup process uses a job and as it is asynchronous we can't get its result if we don't use polling or sockets.
+
+I don't use polling because a "real-time" update of a backups list isn't such a necessary thing and intensive polling can cause unexpected charges if you use services that require to pay per API requests, such as Google Cloud Storage. Also, some users reported about hitting a rate limit of Dropbox API.
+
+And to use sockets users will need to go through the setup process of Redis and Node.js or some socket library like Laravel Echo and Pusher.
+
+So for now, to see the new backup you have to update the backups table manually.
