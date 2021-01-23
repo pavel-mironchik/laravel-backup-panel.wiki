@@ -43,22 +43,30 @@ The `$user` variable here is currently logged in user, which is the same as `\Au
 Here is how I do this personally in my side project: https://github.com/pavel-mironchik/kase-news/blob/master/app/Providers/LaravelBackupPanelServiceProvider.php. I set an administrator's email in the `ADMIN_EMAIL` variable in `.env` file and add a related config option to get it anywhere in an application.
 
 ## <a name="styles" href="#styles"></a>I want to change styles and use it with my existing admin panel. Is there a way to publish views?
+### Version 1
 Unfortunately, not. At least for now.
 
 The backup panel that you see in a browser is actually a VueJS single page application, compiled assets. So you just get compiled, minified `app.js` and `app.css` files. And I don't see a suitable way to allow users to customize them.
 
-Even if I allow to publish and change CSS styles, then you'll need to compile and place them into public directory yourself. And when I change something in JavaScript code or CSS - you'll need to figure out what was actually changed and update your custom styles appropriately, just for the fancy look. Is this worth it?
+Even if I allow to publish and change CSS styles, then you'll need to compile and place them into the public directory yourself. And when I change something in JavaScript code or CSS - you'll need to figure out what was actually changed and update your custom styles appropriately, just for the fancy look. Is this worth it?
 
 The same approach is used in the Laravel Horizon package and I didn't see anyone requesting a customization feature.
 
-Still, I open to suggestions. If you have an idea of how it could be done - please let me now.
+Still, I open to suggestions. If you have an idea of how it could be done - please let me know.
+
+### Version 2
+You may tune the CSS styles in the `public/vendor/laravel_backup_panel` directory and change the layout in the `resources/views/vendor/laravel_backup_panel` directory as you want.
 
 ## <a name="layout" href="#layout"></a>Is there an option to customize view? So it can be fitted in existing application layout with navigation and other stuff.
+### Version 1
 Place an iframe inside your layout, e.g. in a `/backupManager` route:
 ```html
 <iframe src="/backup" frameborder="0"></iframe>
 ```
 Then you'll have your layout with navigation working and Laravel Backup Panel will work "on its own" in an iframe.
+
+### Version 2
+Change the layout in the `resources/views/vendor/laravel_backup_panel` directory as needed.
 
 ## <a name="backup" href="#backup"></a>When I click the "Create Backup" button it creates a backup but I don't see it in the backups table. Is this a bug?
 You have to wait a bit for a backup being created, and then click the "Refresh" button in the backups table's top right corner, manually updating its content.
